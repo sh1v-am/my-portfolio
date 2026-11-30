@@ -88,10 +88,10 @@ New Portfolio Contact Form Submission
 
 # Social redirects
 def contact_linkedin(request):
-    return HttpResponseRedirect("https://www.linkedin.com/in/shivamkaush1k/")
+    return HttpResponseRedirect("www.linkedin.com/in/shi1v-am")
 
 def contact_github(request):
-    return HttpResponseRedirect("https://github.com/shivamkaush1k")
+    return HttpResponseRedirect("https://github.com/sh1v-am")
 
 def contact_instagram(request):
     return HttpResponseRedirect("https://www.instagram.com/sadaa_shivam/")
