@@ -105,7 +105,7 @@ class ProjectDetailView(DetailView):
 class DownloadResumeView(View):
     def get(self, request):
         # Path to your resume (create media/resume/ folder first)
-        resume_filename = 'Shivam_InternshalaResume (3).pdf'
+        resume_filename = "C:\Users\Mohit\Desktop\workspace\Django\djangoing\my-portfolio\media\resume\Shivam's Resume .pdf"
         resume_path = os.path.join(settings.MEDIA_ROOT, 'resume', resume_filename)
         
         # Check media folder first
