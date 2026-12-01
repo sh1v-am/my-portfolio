@@ -1,37 +1,4 @@
 /* =========================================================
-   PORTFOLIO — FINAL STYLESHEET
-   Burgundy / Amber responsive theme + universal image system
-
-   WHAT'S NEW IN THIS VERSION
-   - One file: your theme, the portrait styles and the image
-     system are merged and de-duplicated.
-   - IMAGE SYSTEM (section 6) works for every kind of image:
-       .img-cutout   transparent PNG (like your cel-shaded portrait)
-       .img-photo    normal rectangular photo
-       .img-wide     16:9 cover (project / blog thumbnails)
-       .img-square   1:1 cover
-       .img-round    circle crop
-       .img-badge    small logo / certificate tile
-   - .hero-portrait  pop-out arch for the cut-out portrait
-   - .avatar-portrait / .avatar-sm  circle versions of the portrait
-   - Bugs fixed: invalid `all var(--transition)`, timeline border
-     covering the card text, ring animation, duplicate rules,
-     overlapping breakpoints, centring via transform on the portrait.
-
-   HTML QUICK REFERENCE
-   Hero (cut-out portrait):
-     <div class="hero-portrait-wrap">
-       <div class="hero-portrait"><img src="portrait.png" alt="Name"></div>
-       <span class="portrait-chip">Open to work</span>   (optional)
-     </div>
-   About (circle):    <div class="avatar-portrait"><img src="portrait.png" alt=""></div>
-   Small avatar:      <div class="avatar-sm"><img src="portrait.png" alt=""></div>
-   Any transparent PNG:  <img class="img-cutout" ...>
-   Normal photo:         <img class="img-photo" ...>
-   ========================================================= */
-
-
-/* =========================================================
    1. RESET & TOKENS
 ========================================================= */
 *, *::before, *::after {
@@ -2159,5 +2126,233 @@ pre, code { max-width: 100%; overflow-x: auto; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================================
+   16. CURRENT DJANGO HOME TEMPLATE + TYPEWRITER INTEGRATION
+   Complements the existing burgundy / amber design above.
+========================================================= */
+
+/* Use the Inter font already loaded by base.html. */
+html,
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* base.html already offsets the page for the fixed navbar.
+   Remove the extra Bootstrap top padding to avoid a double gap. */
+body > main.pt-5 {
+  padding-top: 0 !important;
+}
+
+/* Home hero layout */
+.hero-section {
+  min-height: 0;
+  isolation: isolate;
+}
+
+.hero-section .row.min-vh-100 {
+  min-height: calc(100vh - 80px) !important;
+  padding-top: clamp(2rem, 5vh, 4rem);
+  padding-bottom: clamp(2rem, 5vh, 4rem);
+}
+
+.hero-section h1 {
+  color: var(--text-primary);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin-bottom: 1rem;
+}
+
+.hero-section h1 span {
+  display: inline-block;
+  color: var(--secondary);
+  background: linear-gradient(110deg, #FFF1E6 0%, #FFB36B 48%, #F28C38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Typewriter heading: left-aligned to match the hero content. */
+.hero-section .hero-subtitle {
+  max-width: none;
+  margin: 0 0 1.25rem !important;
+  text-align: left;
+  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 1;
+}
+
+#typing-text {
+  display: inline;
+  color: var(--secondary);
+  font-weight: 800;
+  text-shadow: 0 0 22px rgba(242, 140, 56, 0.2);
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  font-weight: 400;
+  animation: typingCursorBlink 0.8s steps(1, end) infinite;
+}
+
+@keyframes typingCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Keep the intro paragraph readable and consistent with the theme. */
+.hero-section .lead {
+  max-width: 620px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* The supplied hero image is a transparent cut-out PNG.
+   Give it a soft outline shadow instead of a rectangular photo frame. */
+.hero-section .col-lg-6 > img.img-fluid {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  max-height: 560px;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.42));
+}
+
+.hero-section .col-lg-6 > img.img-fluid:hover {
+  box-shadow: none;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.5));
+}
+
+/* Make project category and technology badges visible by default.
+   The earlier stylesheet hid them while waiting for a reveal script. */
+.project-card .badge {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ensure text inside project cards remains readable. */
+.project-card .card-text {
+  color: var(--text-secondary) !important;
+  line-height: 1.65;
+}
+
+.project-card .badge.bg-light {
+  color: #35141B !important;
+  background: #FFB36B !important;
+  border-color: rgba(255, 179, 107, 0.45);
+}
+
+/* Keep the page sections above decorative background overlays. */
+.hero-section > .container,
+.bg-dark > .container,
+footer > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Navbar dropdown panel uses the same burgundy palette. */
+@media (max-width: 991.98px) {
+  #navbarNav,
+  #navbarNav.show {
+    background: rgba(22, 13, 13, 0.97);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-dark);
+  }
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .hero-section .row.min-vh-100 {
+    min-height: auto !important;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-section .col-lg-6 > img.img-fluid {
+    max-width: 400px;
+    max-height: 430px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  body > main.pt-5 {
+    padding-top: 0 !important;
+  }
+
+  .hero-section {
+    text-align: center;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .hero-section .row.min-vh-100 {
+    min-height: auto !important;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-section .row.align-items-center {
+    flex-direction: column-reverse;
+  }
+
+  .hero-section h1 {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+    line-height: 1.12;
+  }
+
+  .hero-section .hero-subtitle {
+    text-align: center;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    line-height: 1.5;
+  }
+
+  .hero-section .lead {
+    margin-inline: auto;
+    font-size: 1rem !important;
+  }
+
+  .hero-section .col-lg-6 > img.img-fluid {
+    width: min(82%, 320px);
+    max-width: 320px;
+    max-height: 340px;
+    margin: 0 auto 1.25rem;
+  }
+
+  .hero-section .d-flex.gap-3 {
+    align-items: stretch;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+  .hero-section .hero-subtitle {
+    font-size: 1.08rem;
+  }
+
+  #typing-text {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Accessibility: do not blink or animate the cursor for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+    opacity: 1;
   }
 }
