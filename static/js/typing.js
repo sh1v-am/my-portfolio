@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!typingElement) return;
 
     const words = [
-        "Python Developer","Django Developer","Backend Developer","Data Scientist","AI Enthusiast"];
+        "Python Developer.","Django Developer.","Backend Developer.","Data Scientist.","AI Enthusiast."];
 
     let wordIndex = 0;
     let charIndex = 0;
